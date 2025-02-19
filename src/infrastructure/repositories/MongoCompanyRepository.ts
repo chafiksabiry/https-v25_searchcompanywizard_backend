@@ -1,30 +1,41 @@
-import { Company } from '../../domain/entities/Company';
-import { ICompanyRepository } from '../../domain/repositories/ICompanyRepository';
-import { CompanyModel } from '../database/models/CompanyModel';
+import { Model } from "mongoose";
+import { Company } from "../../domain/entities/Company";
+import { ICompanyRepository } from "../../domain/repositories/ICompanyRepository";
+import { CompanyModel } from "../../infrastructure/database/models/CompanyModel";
 
 export class MongoCompanyRepository implements ICompanyRepository {
-  async findAll(): Promise<Company[]> {
-    return CompanyModel.find().sort({ createdAt: -1 });
-  }
+  private companyModel: Model<Company>;
 
-  async findById(id: string): Promise<Company | null> {
-    return CompanyModel.findById(id);
+  constructor() {
+    this.companyModel = CompanyModel;
   }
 
   async findByName(name: string): Promise<Company | null> {
-    return CompanyModel.findOne({ name: new RegExp(name, 'i') });
+    return await this.companyModel.findOne({ name });
   }
 
-  async create(company: Company): Promise<Company> {
-    return CompanyModel.create(company);
+  async create(data: Partial<Company>): Promise<Company> {
+    const company = new this.companyModel(data);
+    return await company.save();
   }
 
-  async update(id: string, company: Partial<Company>): Promise<Company | null> {
-    return CompanyModel.findByIdAndUpdate(id, company, { new: true });
+  async findAll(): Promise<Company[]> {
+    return await this.companyModel.find();
+  }
+
+  async findById(id: string): Promise<Company | null> {
+    return await this.companyModel.findById(id);
+  }
+
+  async update(id: string, data: Partial<Company>): Promise<Company | null> {
+    return await this.companyModel.findByIdAndUpdate(id, data, {
+      new: true,
+      runValidators: true,
+    });
   }
 
   async delete(id: string): Promise<boolean> {
-    const result = await CompanyModel.findByIdAndDelete(id);
-    return !!result;
+    const result = await this.companyModel.findByIdAndDelete(id);
+    return result !== null;
   }
 }
