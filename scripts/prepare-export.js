@@ -53,7 +53,7 @@ const readmeContent = `# ${packageJson.name}
    \`\`\`
 
 ## Environment Variables
-- \`PORT\`: Server port (default: 3000)
+- \`PORT\`: Server port (default: 5001)
 - \`MONGODB_URI\`: MongoDB connection string
 - \`JWT_SECRET\`: Secret for JWT tokens
 `;
