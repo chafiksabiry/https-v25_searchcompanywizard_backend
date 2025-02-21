@@ -12,7 +12,7 @@ const errorHandler_1 = require("./infrastructure/middleware/errorHandler");
 const companyRoutes_1 = require("./infrastructure/routes/companyRoutes");
 // import { userRoutes } from './infrastructure/routes/userRoutes';
 const app = (0, express_1.default)();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 5001;
 // Middleware
 app.use((0, cors_1.default)());
 app.use((0, morgan_1.default)('dev'));
