@@ -7,12 +7,12 @@ import { LinkedInClient } from 'node-linkedin-v2';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5001;
 
 // LinkedIn API credentials
 const CLIENT_ID = process.env.LINKEDIN_CLIENT_ID;
 const CLIENT_SECRET = process.env.LINKEDIN_CLIENT_SECRET;
-const REDIRECT_URI = 'http://localhost:5000/auth/linkedin/callback';
+const REDIRECT_URI = 'http://localhost:5001/auth/linkedin/callback';
 
 const linkedIn = new LinkedInClient({
   clientId: CLIENT_ID,
@@ -21,10 +21,7 @@ const linkedIn = new LinkedInClient({
 });
 
 // Middleware
-app.use(cors({
-  origin: 'http://localhost:5173',
-  credentials: true
-}));
+app.use(cors());
 
 app.use(express.json());
 app.use(session({
