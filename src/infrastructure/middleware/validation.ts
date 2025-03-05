@@ -17,9 +17,10 @@ const contactSchema = z.object({
 const socialMediaSchema = z.object({
   linkedin: z.string().url().optional(),
   twitter: z.string().url().optional(),
-  facebook: z.string().url().optional(),
-  instagram: z.string().url().optional()
+  facebook: z.union([z.string().url(), z.literal("")]).optional(),
+  instagram: z.union([z.string().url(), z.literal("")]).optional()
 });
+
 
 const companySchema = z.object({
   name: z.string().min(1),
