@@ -2,8 +2,8 @@ import mongoose from 'mongoose';
 import { Company } from '../../../domain/entities/Company';
 
 const companySchema = new mongoose.Schema({
-  userId: { type: mongoose.Schema.Types.ObjectId, default: null }
-  name: { type: String, required: true }
+  userId: { type: mongoose.Schema.Types.ObjectId, default: null },
+  name: { type: String, required: true },
   industry: String,
   founded: String,
   headquarters: String,
