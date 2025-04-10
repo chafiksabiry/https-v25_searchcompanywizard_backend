@@ -33,6 +33,10 @@ export class MongoCompanyRepository implements ICompanyRepository {
       runValidators: true,
     });
   }
+  async findOneByUserId(userId: string) {
+    return await CompanyModel.findOne({ userId });
+  }
+  
 
   async delete(id: string): Promise<boolean> {
     const result = await this.companyModel.findByIdAndDelete(id);
