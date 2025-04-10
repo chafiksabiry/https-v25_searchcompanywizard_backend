@@ -13,7 +13,7 @@ export class CompanyService {
   }
 
   async getCompanyById(id: string) {
-    return await companyRepository.findById(id);
+    return await companyRepository.findOne({ where: { userId } });
   }
 
   async updateCompany(id: string, companyData: any) {
