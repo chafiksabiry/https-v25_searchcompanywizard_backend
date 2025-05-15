@@ -9,6 +9,11 @@ const companySchema = new mongoose.Schema({
   headquarters: String,
   overview: { type: String, required: true },
   mission: String,
+  subscription: {
+    type: String,
+    enum: ['free', 'standard', 'premium'],
+    default: 'free'
+  },
   culture: {
     values: [String],
     benefits: [String],
