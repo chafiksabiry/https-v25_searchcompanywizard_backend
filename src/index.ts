@@ -5,6 +5,7 @@ import morgan from 'morgan';
 import { connectDB } from './infrastructure/database/mongoose';
 import { errorHandler } from './infrastructure/middleware/errorHandler';
 import { companyRoutes } from './infrastructure/routes/companyRoutes';
+import { onboardingProgressRoutes } from './infrastructure/routes/onboardingProgressRoutes';
 // import { userRoutes } from './infrastructure/routes/userRoutes';
 
 const app = express();
@@ -17,6 +18,7 @@ app.use(express.json());
 
 // Routes
 app.use('/api/companies', companyRoutes);
+app.use('/api/onboarding', onboardingProgressRoutes);
 // app.use('/api/users', userRoutes);
 
 // Error handling
@@ -27,7 +29,7 @@ const startServer = async () => {
   try {
     await connectDB();
     app.listen(port, () => {
-      console.log(`Server running on port ${port}`);
+      console.log(`Server running on port  ${port}`);
     });
   } catch (error) {
     console.error('Failed to start server:', error);
