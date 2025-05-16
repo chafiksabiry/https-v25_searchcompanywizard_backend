@@ -3,6 +3,7 @@ import session from 'express-session';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import { LinkedInClient } from 'node-linkedin-v2';
+import { onboardingProgressRoutes } from './src/infrastructure/routes/onboardingProgressRoutes';
 
 dotenv.config();
 
@@ -70,6 +71,8 @@ app.get('/api/company/:name', async (req, res) => {
     res.status(500).json({ error: 'Failed to search company' });
   }
 });
+
+app.use('/api', onboardingProgressRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);

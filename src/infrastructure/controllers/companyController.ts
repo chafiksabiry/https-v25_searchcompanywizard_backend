@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import { CompanyService } from '../services/companyService';
+import { CompanyModel } from '../database/models/CompanyModel';
 
 const companyService = new CompanyService();
 
@@ -83,6 +84,33 @@ export class CompanyController {
       });
     } catch (error) {
       next(error);
+    }
+  }
+
+  async updateSubscription(req: Request, res: Response) {
+    try {
+      const { id } = req.params;
+      const { subscription } = req.body;
+
+      // Vérifier que le plan est valide
+      if (!['free', 'standard', 'premium'].includes(subscription)) {
+        return res.status(400).json({ message: 'Invalid subscription plan' });
+      }
+
+      const company = await CompanyModel.findByIdAndUpdate(
+        id,
+        { subscription },
+        { new: true }
+      );
+
+      if (!company) {
+        return res.status(404).json({ message: 'Company not found' });
+      }
+
+      res.status(200).json(company);
+    } catch (error) {
+      console.error('Error updating subscription:', error);
+      res.status(500).json({ message: 'Error updating subscription' });
     }
   }
 }
