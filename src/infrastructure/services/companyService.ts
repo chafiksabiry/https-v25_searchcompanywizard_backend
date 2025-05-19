@@ -16,6 +16,10 @@ export class CompanyService {
     return await companyRepository.findOneByUserId(userId);
   }
 
+  async getCompanyByUserId(userId: string) {
+    return await companyRepository.findOneByUserId(userId);
+  }
+
   async updateCompany(id: string, companyData: any) {
     // Fonction récursive pour mettre à jour les champs imbriqués
     const flattenData = (data: any, prefix: string = ''): any => {

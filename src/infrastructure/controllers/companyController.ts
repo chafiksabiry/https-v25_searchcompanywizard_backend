@@ -113,4 +113,23 @@ export class CompanyController {
       res.status(500).json({ message: 'Error updating subscription' });
     }
   }
+
+  async getCompanyByUserId(req: Request, res: Response, next: NextFunction) {
+    try {
+      const company = await companyService.getCompanyByUserId(req.params.userId);
+      if (!company) {
+        return res.status(404).json({
+          success: false,
+          message: 'Company not found for this user',
+        });
+      }
+      res.status(200).json({
+        success: true,
+        message: 'Company retrieved successfully',
+        data: company,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
 }
