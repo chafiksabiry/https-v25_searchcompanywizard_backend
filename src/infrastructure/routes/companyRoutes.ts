@@ -8,6 +8,7 @@ const companyController = new CompanyController();
 router.post('/', validateCompany, companyController.createCompany);
 router.get('/', companyController.getAllCompanies);
 router.get('/:id', companyController.getCompanyById);
+router.get('/:id/details', companyController.getCompanyDetails);
 router.get('/user/:userId', companyController.getCompanyByUserId);
 router.put('/:id', validateCompany, companyController.updateCompany);
 router.put('/:id/subscription', companyController.updateSubscription);

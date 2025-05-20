@@ -132,4 +132,23 @@ export class CompanyController {
       next(error);
     }
   }
+
+  async getCompanyDetails(req: Request, res: Response, next: NextFunction) {
+    try {
+      const company = await companyService.getCompanyDetails(req.params.id);
+      if (!company) {
+        return res.status(404).json({
+          success: false,
+          message: 'Company details not found',
+        });
+      }
+      res.status(200).json({
+        success: true,
+        message: 'Company details retrieved successfully',
+        data: company,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
 }
