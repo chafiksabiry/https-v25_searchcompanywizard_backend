@@ -39,15 +39,7 @@ export class OnboardingProgressController {
               { id: 3, status: 'pending' }
             ]
           },
-          { id: 2, status: 'pending', steps: [
-              { id: 4, status: 'pending' },
-              { id: 5, status: 'pending', disabled: true },
-              { id: 6, status: 'pending' },
-              { id: 7, status: 'pending' },
-              { id: 8, status: 'pending' },
-              { id: 9, status: 'pending' }
-            ] 
-          },
+          { id: 2, status: 'pending', steps: Array.from({length: 6}, (_, i) => ({ id: i + 4, status: 'pending' })) },
           { id: 3, status: 'pending', steps: Array.from({length: 3}, (_, i) => ({ id: i + 10, status: 'pending' })) },
           { id: 4, status: 'pending', steps: [{ id: 13, status: 'pending' }] }
         ]
