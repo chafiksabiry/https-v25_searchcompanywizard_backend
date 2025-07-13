@@ -24,6 +24,7 @@ const socialMediaSchema = z.object({
 
 const companySchema = z.object({
   name: z.string().min(1),
+  logo: z.string().url().regex(/\.(jpg|jpeg|png|gif|webp|svg)$/i, 'Logo must be an image URL').optional(),
   industry: z.string().optional(),
   founded: z.string().optional(),
   headquarters: z.string().optional(),
