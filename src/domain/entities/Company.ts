@@ -6,6 +6,7 @@ export interface Company {
   founded?: string;
   headquarters?: string;
   overview: string;
+  companyIntro?: string;
   mission?: string;
   culture: {
     values: string[];

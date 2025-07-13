@@ -9,6 +9,7 @@ const companySchema = new mongoose.Schema({
   founded: String,
   headquarters: String,
   overview: { type: String, required: true },
+  companyIntro: String,
   mission: String,
   subscription: {
     type: String,
