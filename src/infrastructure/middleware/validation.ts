@@ -24,6 +24,7 @@ const socialMediaSchema = z.object({
 
 const companySchema = z.object({
   name: z.string().min(1),
+  logo: z.string().url().optional(),
   industry: z.string().optional(),
   founded: z.string().optional(),
   headquarters: z.string().optional(),
