@@ -1,10 +1,12 @@
 export interface Company {
   id?: string;
   name: string;
+  logo?: string;
   industry?: string;
   founded?: string;
   headquarters?: string;
   overview: string;
+  companyIntro?: string;
   mission?: string;
   culture: {
     values: string[];
