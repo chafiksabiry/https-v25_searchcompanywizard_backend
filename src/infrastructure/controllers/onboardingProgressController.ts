@@ -95,6 +95,8 @@ export class OnboardingProgressController {
       }
 
       step.status = status;
+      
+      // Gérer l'ajout/retrait du step de la liste completedSteps
       if (status === 'completed') {
         step.completedAt = new Date();
         if (!progress.completedSteps.includes(parseInt(stepId))) {
@@ -123,6 +125,14 @@ export class OnboardingProgressController {
             }
           }
         }
+      } else {
+        // Si le status n'est pas 'completed', retirer le step de completedSteps
+        const stepIndex = progress.completedSteps.indexOf(parseInt(stepId));
+        if (stepIndex > -1) {
+          progress.completedSteps.splice(stepIndex, 1);
+        }
+        // Réinitialiser completedAt si le step n'est plus complété
+        step.completedAt = undefined;
       }
 
       // Mettre à jour le statut de la phase
