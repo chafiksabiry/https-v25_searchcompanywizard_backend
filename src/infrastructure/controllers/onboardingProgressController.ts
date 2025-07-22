@@ -95,6 +95,8 @@ export class OnboardingProgressController {
       }
 
       step.status = status;
+      
+      // Gérer l'ajout/retrait du step de la liste completedSteps
       if (status === 'completed') {
         step.completedAt = new Date();
         if (!progress.completedSteps.includes(parseInt(stepId))) {
@@ -123,6 +125,14 @@ export class OnboardingProgressController {
             }
           }
         }
+      } else {
+        // Si le status n'est pas 'completed', retirer le step de completedSteps
+        const stepIndex = progress.completedSteps.indexOf(parseInt(stepId));
+        if (stepIndex > -1) {
+          progress.completedSteps.splice(stepIndex, 1);
+        }
+        // Réinitialiser completedAt si le step n'est plus complété
+        step.completedAt = undefined;
       }
 
       // Mettre à jour le statut de la phase
@@ -211,6 +221,57 @@ export class OnboardingProgressController {
     } catch (error) {
       console.error('Error getting progress by userId:', error);
       res.status(500).json({ message: 'Error retrieving onboarding progress' });
+    }
+  }
+
+  // Compléter automatiquement la dernière phase et le dernier step
+  async completeLastPhaseAndStep(req: Request, res: Response) {
+    try {
+      const { companyId } = req.params;
+      console.log('Completing last phase and step for companyId:', companyId);
+      
+      const progress = await OnboardingProgress.findOne({ companyId });
+      if (!progress) {
+        return res.status(404).json({ message: 'Onboarding progress not found' });
+      }
+
+      // Trouver la dernière phase
+      const lastPhase = progress.phases[progress.phases.length - 1];
+      if (!lastPhase) {
+        return res.status(404).json({ message: 'No phases found' });
+      }
+
+      // Trouver le dernier step de la dernière phase
+      const lastStep = lastPhase.steps[lastPhase.steps.length - 1];
+      if (!lastStep) {
+        return res.status(404).json({ message: 'No steps found in last phase' });
+      }
+
+      // Marquer le dernier step comme complété
+      lastStep.status = 'completed';
+      lastStep.completedAt = new Date();
+
+      // Ajouter le step à la liste des steps complétés s'il n'y est pas déjà
+      if (!progress.completedSteps.includes(lastStep.id)) {
+        progress.completedSteps.push(lastStep.id);
+      }
+
+      // Marquer la dernière phase comme complétée
+      lastPhase.status = 'completed';
+
+      // Mettre à jour la phase courante vers la dernière phase
+      progress.currentPhase = lastPhase.id;
+
+      await progress.save();
+      
+      console.log('Last phase and step completed successfully');
+      res.json({
+        message: 'Last phase and step completed successfully',
+        progress
+      });
+    } catch (error) {
+      console.error('Error completing last phase and step:', error);
+      res.status(500).json({ message: 'Error completing last phase and step', error });
     }
   }
 } 

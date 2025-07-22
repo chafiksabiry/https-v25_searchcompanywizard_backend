@@ -22,4 +22,7 @@ router.put('/companies/:companyId/onboarding/current-phase', onboardingProgressC
 // Réinitialiser le progrès d'onboarding
 router.post('/companies/:companyId/onboarding/reset', onboardingProgressController.resetProgress);
 
+// Compléter automatiquement la dernière phase et le dernier step
+router.put('/companies/:companyId/onboarding/complete-last', onboardingProgressController.completeLastPhaseAndStep);
+
 export { router as onboardingProgressRoutes }; 
