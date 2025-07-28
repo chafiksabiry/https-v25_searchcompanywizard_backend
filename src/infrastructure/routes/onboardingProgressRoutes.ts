@@ -25,4 +25,7 @@ router.post('/companies/:companyId/onboarding/reset', onboardingProgressControll
 // Compléter automatiquement la dernière phase et le dernier step
 router.put('/companies/:companyId/onboarding/complete-last', onboardingProgressController.completeLastPhaseAndStep);
 
+// Réparer la phase courante basée sur l'état réel
+router.put('/companies/:companyId/onboarding/fix-current-phase', onboardingProgressController.fixCurrentPhase);
+
 export { router as onboardingProgressRoutes }; 

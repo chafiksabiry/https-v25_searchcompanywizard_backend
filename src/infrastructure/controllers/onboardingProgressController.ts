@@ -119,7 +119,8 @@ export class OnboardingProgressController {
           if (nextPhase) {
             const firstAvailableStep = nextPhase.steps.find(s => !s.disabled && s.status !== 'completed');
             if (firstAvailableStep) {
-              progress.currentPhase = nextPhase.id;
+              // Ne pas mettre à jour currentPhase automatiquement - laisser l'utilisateur naviguer manuellement
+              // progress.currentPhase = nextPhase.id;
               firstAvailableStep.status = 'in_progress';
               nextPhase.status = 'in_progress';
             }
@@ -142,6 +143,16 @@ export class OnboardingProgressController {
         phase.status = 'completed';
       } else if (activeSteps.some(s => s.status === 'completed' || s.status === 'in_progress')) {
         phase.status = 'in_progress';
+      }
+
+      // Calculer automatiquement la phase courante basée sur l'état réel
+      const currentActivePhase = progress.phases.find(p => 
+        p.status === 'in_progress' || 
+        (p.status === 'pending' && p.steps.some(s => s.status === 'in_progress'))
+      );
+      
+      if (currentActivePhase) {
+        progress.currentPhase = currentActivePhase.id;
       }
 
       await progress.save();
@@ -221,6 +232,44 @@ export class OnboardingProgressController {
     } catch (error) {
       console.error('Error getting progress by userId:', error);
       res.status(500).json({ message: 'Error retrieving onboarding progress' });
+    }
+  }
+
+  // Réparer la phase courante basée sur l'état réel des phases
+  async fixCurrentPhase(req: Request, res: Response) {
+    try {
+      const { companyId } = req.params;
+      console.log('Fixing current phase for companyId:', companyId);
+      
+      const progress = await OnboardingProgress.findOne({ companyId });
+      if (!progress) {
+        return res.status(404).json({ message: 'Onboarding progress not found' });
+      }
+
+      // Calculer la phase courante basée sur l'état réel
+      const currentActivePhase = progress.phases.find(p => 
+        p.status === 'in_progress' || 
+        (p.status === 'pending' && p.steps.some(s => s.status === 'in_progress'))
+      );
+      
+      if (currentActivePhase) {
+        progress.currentPhase = currentActivePhase.id;
+        await progress.save();
+        
+        console.log('Current phase fixed to:', currentActivePhase.id);
+        res.json({
+          message: 'Current phase fixed successfully',
+          progress
+        });
+      } else {
+        res.json({
+          message: 'No active phase found',
+          progress
+        });
+      }
+    } catch (error) {
+      console.error('Error fixing current phase:', error);
+      res.status(500).json({ message: 'Error fixing current phase', error });
     }
   }
 
