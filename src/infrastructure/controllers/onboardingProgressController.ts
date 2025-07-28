@@ -94,6 +94,19 @@ export class OnboardingProgressController {
         return res.status(404).json({ message: 'Step not found' });
       }
 
+      // Validation: vérifier que toutes les phases précédentes sont complétées avant de modifier une étape
+      if (parseInt(phaseId) > 1) {
+        const previousPhases = progress.phases.filter(p => p.id < parseInt(phaseId));
+        const incompletePreviousPhases = previousPhases.filter(p => p.status !== 'completed');
+        
+        if (incompletePreviousPhases.length > 0) {
+          return res.status(400).json({ 
+            message: 'Cannot modify steps in phase ' + phaseId + ' because previous phases are not completed',
+            incompletePhases: incompletePreviousPhases.map(p => p.id)
+          });
+        }
+      }
+
       step.status = status;
       
       // Gérer l'ajout/retrait du step de la liste completedSteps
@@ -172,6 +185,19 @@ export class OnboardingProgressController {
       const progress = await OnboardingProgress.findOne({ companyId });
       if (!progress) {
         return res.status(404).json({ message: 'Onboarding progress not found' });
+      }
+
+      // Validation: vérifier que toutes les phases précédentes sont complétées
+      if (phase > 1) {
+        const previousPhases = progress.phases.filter(p => p.id < phase);
+        const incompletePreviousPhases = previousPhases.filter(p => p.status !== 'completed');
+        
+        if (incompletePreviousPhases.length > 0) {
+          return res.status(400).json({ 
+            message: 'Cannot access phase ' + phase + ' because previous phases are not completed',
+            incompletePhases: incompletePreviousPhases.map(p => p.id)
+          });
+        }
       }
 
       progress.currentPhase = phase;
