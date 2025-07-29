@@ -95,10 +95,15 @@ export class OnboardingProgressController {
       }
 
       // Validation: vérifier que toutes les phases précédentes sont complétées avant de modifier une étape
+      // Cette validation empêche la modification d'étapes dans une phase si les phases précédentes ne sont pas terminées
+      // Par exemple: on ne peut pas modifier les étapes de la phase 4 si les phases 1, 2 ou 3 ne sont pas complétées
       if (parseInt(phaseId) > 1) {
+        // Récupérer toutes les phases avec un ID inférieur à la phase de l'étape
         const previousPhases = progress.phases.filter(p => p.id < parseInt(phaseId));
+        // Filtrer pour ne garder que les phases non complétées
         const incompletePreviousPhases = previousPhases.filter(p => p.status !== 'completed');
         
+        // Si des phases précédentes ne sont pas complétées, refuser la modification
         if (incompletePreviousPhases.length > 0) {
           return res.status(400).json({ 
             message: 'Cannot modify steps in phase ' + phaseId + ' because previous phases are not completed',
@@ -188,10 +193,15 @@ export class OnboardingProgressController {
       }
 
       // Validation: vérifier que toutes les phases précédentes sont complétées
+      // Cette validation empêche l'accès à une phase si les phases précédentes ne sont pas terminées
+      // Par exemple: on ne peut pas accéder à la phase 4 si les phases 1, 2 ou 3 ne sont pas complétées
       if (phase > 1) {
+        // Récupérer toutes les phases avec un ID inférieur à la phase demandée
         const previousPhases = progress.phases.filter(p => p.id < phase);
+        // Filtrer pour ne garder que les phases non complétées
         const incompletePreviousPhases = previousPhases.filter(p => p.status !== 'completed');
         
+        // Si des phases précédentes ne sont pas complétées, refuser l'accès
         if (incompletePreviousPhases.length > 0) {
           return res.status(400).json({ 
             message: 'Cannot access phase ' + phase + ' because previous phases are not completed',
