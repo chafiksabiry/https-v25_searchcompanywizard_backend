@@ -12,8 +12,8 @@ export class CompanyService {
     return await companyRepository.findAll();
   }
 
-  async getCompanyById(userId: string) {
-    return await companyRepository.findOneByUserId(userId);
+  async getCompanyById(id: string) {
+    return await companyRepository.findById(id);
   }
 
   async getCompanyDetails(id: string) {
