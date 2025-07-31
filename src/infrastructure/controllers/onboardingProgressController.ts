@@ -156,11 +156,23 @@ export class OnboardingProgressController {
 
       // Mettre à jour le statut de la phase
       const activeSteps = phase.steps.filter(s => !s.disabled);
-      const allStepsCompleted = activeSteps.every(s => s.status === 'completed');
-      if (allStepsCompleted) {
-        phase.status = 'completed';
-      } else if (activeSteps.some(s => s.status === 'completed' || s.status === 'in_progress')) {
-        phase.status = 'in_progress';
+      
+      // Logique spéciale pour la Phase 3 : complétée dès que le step 10 est complété
+      if (phase.id === 3) {
+        const step10 = phase.steps.find(s => s.id === 10);
+        if (step10 && step10.status === 'completed') {
+          phase.status = 'completed';
+        } else if (activeSteps.some(s => s.status === 'completed' || s.status === 'in_progress')) {
+          phase.status = 'in_progress';
+        }
+      } else {
+        // Logique normale pour les autres phases
+        const allStepsCompleted = activeSteps.every(s => s.status === 'completed');
+        if (allStepsCompleted) {
+          phase.status = 'completed';
+        } else if (activeSteps.some(s => s.status === 'completed' || s.status === 'in_progress')) {
+          phase.status = 'in_progress';
+        }
       }
 
       // Calculer automatiquement la phase courante basée sur l'état réel
