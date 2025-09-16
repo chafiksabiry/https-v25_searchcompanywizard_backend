@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import OpenAI from 'openai';
+import { CompanyModel } from '../database/models/CompanyModel';
 
 const apiKey = process.env.OPENAI_API_KEY;
 
@@ -311,10 +312,32 @@ export class OpenAIController {
 
       console.log('🎯 [OpenAI] Final response data keys:', Object.keys(finalProfile));
 
-      res.status(200).json({
-        success: true,
-        data: finalProfile,
-      });
+      // Sauvegarder le profil dans la base de données
+      try {
+        const savedCompany = await CompanyModel.create(finalProfile);
+        console.log('💾 [OpenAI] Company profile saved to database:', {
+          companyId: savedCompany._id,
+          companyName: savedCompany.name
+        });
+        
+        // Retourner le profil avec l'ID de la base de données
+        const responseData = {
+          ...finalProfile,
+          _id: savedCompany._id
+        };
+
+        res.status(200).json({
+          success: true,
+          data: responseData,
+        });
+      } catch (saveError) {
+        console.error('⚠️ [OpenAI] Failed to save to database, returning profile anyway:', saveError);
+        // Même si la sauvegarde échoue, on retourne le profil généré
+        res.status(200).json({
+          success: true,
+          data: finalProfile,
+        });
+      }
     } catch (error) {
       console.error("💥 [OpenAI] Profile generation error:", error);
       next(error);
