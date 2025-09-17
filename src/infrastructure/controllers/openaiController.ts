@@ -190,16 +190,24 @@ export class OpenAIController {
               "contact": {
                 "website": "string (company website)",
                 "email": "string (contact email)",
-                "phone": "string (contact phone)",
-                "address": "string (physical address)"
+                "phone": "string (contact phone - search thoroughly for main business phone, customer service number, or headquarters phone. Include country code if available. Format as international number when possible)",
+                "address": "string (complete physical address with street, city, state/province, postal code, country)"
               },
               "socialMedia": {
-                "linkedin": "string (LinkedIn URL)",
-                "twitter": "string (Twitter URL)",
-                "facebook": "string (optional)",
-                "instagram": "string (optional)"
+                "linkedin": "string (LinkedIn company page URL)",
+                "twitter": "string (Twitter/X company handle URL)",
+                "facebook": "string (Facebook company page URL - optional)",
+                "instagram": "string (Instagram company account URL - optional)"
               }
             }
+            
+            IMPORTANT: For phone numbers, search extensively through the provided information including:
+            - Main business phone numbers
+            - Customer service numbers
+            - Headquarters contact numbers
+            - Support hotlines
+            - Regional office numbers
+            Always format phone numbers in international format when possible (e.g., +1-555-123-4567).
             
             If any information is not explicitly provided, make reasonable assumptions based on the company's industry and description.`,
           },
@@ -260,7 +268,7 @@ export class OpenAIController {
         contact: {
           ...parsedProfile.contact,
           email: parsedProfile.contact?.email || "",
-          phone: parsedProfile.contact?.phone || "",
+          phone: parsedProfile.contact?.phone || "Téléphone non trouvé - Cliquez pour ajouter manuellement",
           address: parsedProfile.contact?.address || "",
           website: parsedProfile.contact?.website || "",
         },
@@ -297,7 +305,7 @@ export class OpenAIController {
         contact: {
           ...parsedProfile.contact,
           email: parsedProfile.contact?.email || "",
-          phone: parsedProfile.contact?.phone || "",
+          phone: parsedProfile.contact?.phone || "Téléphone non trouvé - Cliquez pour ajouter manuellement",
           address: parsedProfile.contact?.address || "",
           website: parsedProfile.contact?.website || "",
         },
