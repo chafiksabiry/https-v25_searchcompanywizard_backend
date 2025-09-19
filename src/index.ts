@@ -6,6 +6,7 @@ import { connectDB } from './infrastructure/database/mongoose';
 import { errorHandler } from './infrastructure/middleware/errorHandler';
 import { companyRoutes } from './infrastructure/routes/companyRoutes';
 import { onboardingProgressRoutes } from './infrastructure/routes/onboardingProgressRoutes';
+import { openaiRoutes } from './infrastructure/routes/openaiRoutes';
 // import { userRoutes } from './infrastructure/routes/userRoutes';
 
 const app = express();
@@ -19,6 +20,7 @@ app.use(express.json());
 // Routes
 app.use('/api/companies', companyRoutes);
 app.use('/api/onboarding', onboardingProgressRoutes);
+app.use('/api/openai', openaiRoutes);
 // app.use('/api/users', userRoutes);
 
 // Error handling
